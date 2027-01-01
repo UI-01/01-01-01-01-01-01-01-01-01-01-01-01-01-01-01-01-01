@@ -443,6 +443,8 @@ local function C_2()
 
 	local ScreenGui = script.Parent
 	local Window = ScreenGui:WaitForChild("Window")
+	local Header = Window:WaitForChild("Header")
+	local CloseButton = Header:WaitForChild("CloseButton")
 	local PageContainer = Window:WaitForChild("PageContainer")
 
 	local GamesPage = PageContainer:WaitForChild("GamesPage")
@@ -469,7 +471,6 @@ local function C_2()
 
 	local BackButton = DetailsContent:WaitForChild("BackButton")
 	local LoadButton = DetailsContent:WaitForChild("LoadButton")
-	local CloseButton = Header:WaitForChild("CloseButton")
 
 	--// GAME DATABASE
 	--// Add new games here!
