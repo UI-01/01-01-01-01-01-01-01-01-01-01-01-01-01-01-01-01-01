@@ -705,6 +705,16 @@ end)
 		},
 	
 		{
+			Name = "Dex Explorer",
+			Description = "An Hierarchy Explorer script which shows all the Objects inside the Game",
+			Image = "9692125179",
+			Changelog = "•Made By Moon( Infinite Yield )",
+			Callback = function()
+				loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))()
+			end
+		},
+
+		{
 			Name = "ServerHop",
 			Description = "A Script to Hop Servers quickly with one click",
 			Image = "9692125179",
