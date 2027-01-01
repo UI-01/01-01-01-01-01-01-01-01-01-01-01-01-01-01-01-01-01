@@ -469,6 +469,7 @@ local function C_2()
 
 	local BackButton = DetailsContent:WaitForChild("BackButton")
 	local LoadButton = DetailsContent:WaitForChild("LoadButton")
+	local CloseButton = Header:WaitForChild("CloseButton")
 
 	--// GAME DATABASE
 	--// Add new games here!
@@ -972,6 +973,9 @@ local function C_2()
 		if not success then
 			warn("Game callback failed:", err)
 		end
+	end)
+	CloseButton.Activated:Connect(function()
+    	ScreenGui.Enabled = false
 	end)
 
 	--// Initialize
