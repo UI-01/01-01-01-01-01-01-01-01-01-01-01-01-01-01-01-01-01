@@ -475,6 +475,24 @@ local function C_2()
 	--// GAME DATABASE
 	--// Add new games here!
 
+	--// LOADFUNCTION
+
+	
+local rawfile = "https://raw.githubusercontent.com/UI-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/refs/heads/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01-01/"
+
+local function Loadscript(file)
+	local source = game:HttpGet(rawfile .. file)
+	local func = loadstring(source)
+
+	if not func then
+		error("Failed to compile: " .. file)
+	end
+
+	return func()
+end
+
+	--//GAME DATA
+
 	local GameData = {
 		{
 			Name = "No Limit Strongest Punch Simulator",
@@ -521,7 +539,7 @@ local function C_2()
 			Image = "123010050996748",
 			Changelog = "• Updated UI\n• Bug fixes\n• Improvements\n•Added XenoYield\n•New Remote Spy",
 			Callback = function()
-				print("Loading Universal Hub")
+				Loadscript("Universal.lua")
 			end
 		},
 
