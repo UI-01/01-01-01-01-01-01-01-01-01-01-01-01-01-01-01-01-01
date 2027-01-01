@@ -975,9 +975,51 @@ local function C_2()
 			warn("Game callback failed:", err)
 		end
 	end)
-	CloseButton.Activated:Connect(function()
-    	ScreenGui.Enabled = false
-	end)
+	local Closing = false
+
+CloseButton.Activated:Connect(function()
+	if Closing then return end
+	Closing = true
+
+	local FadeInfo = TweenInfo.new(
+		0.3,
+		Enum.EasingStyle.Quad,
+		Enum.EasingDirection.Out
+	)
+
+	for _, Object in ipairs(Window:GetDescendants()) do
+		if Object:IsA("GuiObject") then
+			TweenService:Create(Object, FadeInfo, {
+				BackgroundTransparency = 1
+			}):Play()
+
+			if Object:IsA("TextLabel") or Object:IsA("TextButton") then
+				TweenService:Create(Object, FadeInfo, {
+					TextTransparency = 1
+				}):Play()
+			end
+
+			if Object:IsA("ImageLabel") or Object:IsA("ImageButton") then
+				TweenService:Create(Object, FadeInfo, {
+					ImageTransparency = 1
+				}):Play()
+			end
+		elseif Object:IsA("UIStroke") then
+			TweenService:Create(Object, FadeInfo, {
+				Transparency = 1
+			}):Play()
+		end
+	end
+
+	local WindowFade = TweenService:Create(Window, FadeInfo, {
+		BackgroundTransparency = 1
+	})
+
+	WindowFade:Play()
+	WindowFade.Completed:Wait()
+
+	ScreenGui.Enabled = false
+end)
 
 	--// Initialize
 
