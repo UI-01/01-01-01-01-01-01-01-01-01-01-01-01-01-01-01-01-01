@@ -450,43 +450,48 @@ local function C_2()
 
 local UserInputService = game:GetService("UserInputService")
 
-local Dragging = false
-local DragStart
-local StartPosition
+local DragInput, DragStart, StartPosition
+
+Header.Active = true
+ScreenGui.DisplayOrder = 999
 
 Header.InputBegan:Connect(function(Input)
-    if Input.UserInputType == Enum.UserInputType.MouseButton1
-        or Input.UserInputType == Enum.UserInputType.Touch then
+	if DragInput then return end
 
-        Dragging = true
-        DragStart = Input.Position
-        StartPosition = Window.Position
-    end
+	if Input.UserInputType == Enum.UserInputType.MouseButton1
+		or Input.UserInputType == Enum.UserInputType.Touch then
+
+		DragInput = Input
+		DragStart = Input.Position
+		StartPosition = Window.Position
+	end
 end)
 
 UserInputService.InputChanged:Connect(function(Input)
-    if Dragging and (
-        Input.UserInputType == Enum.UserInputType.MouseMovement
-        or Input.UserInputType == Enum.UserInputType.Touch
-    ) then
+	if not DragInput then return end
 
-        local Delta = Input.Position - DragStart
+	local MouseDrag = DragInput.UserInputType == Enum.UserInputType.MouseButton1
+		and Input.UserInputType == Enum.UserInputType.MouseMovement
 
-        Window.Position = UDim2.new(
-            StartPosition.X.Scale,
-            StartPosition.X.Offset + Delta.X,
-            StartPosition.Y.Scale,
-            StartPosition.Y.Offset + Delta.Y
-        )
-    end
+	if MouseDrag or Input == DragInput then
+		local Delta = Input.Position - DragStart
+
+		Window.Position = UDim2.new(
+			StartPosition.X.Scale, StartPosition.X.Offset + Delta.X,
+			StartPosition.Y.Scale, StartPosition.Y.Offset + Delta.Y
+		)
+	end
 end)
 
 UserInputService.InputEnded:Connect(function(Input)
-    if Input.UserInputType == Enum.UserInputType.MouseButton1
-        or Input.UserInputType == Enum.UserInputType.Touch then
+	if not DragInput then return end
 
-        Dragging = false
-    end
+	if Input == DragInput
+		or (Input.UserInputType == Enum.UserInputType.MouseButton1
+		and DragInput.UserInputType == Enum.UserInputType.MouseButton1) then
+
+		DragInput = nil
+	end
 end)
 	
 	local PageContainer = Window:WaitForChild("PageContainer")
